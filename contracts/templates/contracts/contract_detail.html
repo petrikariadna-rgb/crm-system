@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f1f5f9;
+    }
+
+    .detail-card {
+        background: white;
+        border-radius: 22px;
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(15,23,42,.12);
+    }
+
+    .title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .info-block {
+        background: #f8fafc;
+        border-radius: 14px;
+        padding: 15px 18px;
+        margin-bottom: 12px;
+    }
+
+    .label {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .value {
+        color: #0f172a;
+        font-weight: 600;
+    }
+
+    .download-btn {
+        display: inline-block;
+        margin-top: 15px;
+        background: #475569;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .download-btn:hover {
+        background: #334155;
+        transform: translateY(-2px);
+    }
+
+    .download-btn:active {
+        transform: scale(.96);
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-edit {
+        background: #334155;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #1e293b;
+        transform: translateY(-2px);
+    }
+
+    .btn-delete {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+    }
+
+</style>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="detail-card">
+
+                <h1 class="title">{{ contract.name }}</h1>
+
+                <p class="subtitle">
+                    Информация о договоре
+                </p>
+
+                <div class="info-block">
+                    <span class="label">Сервисы</span>
+                    <span class="value">{{ contract.service }}</span>
+                </div>
+
+                <div class="info-block">
+                    <span class="label">Дата подписания </span>
+                    <span class="value">{{ contract.sign_date }}</span>
+                </div>
+
+                <div class="info-block">
+                    <span class="label">Срок действия договора</span>
+                    <span class="value">{{ contract.duration_months }} months</span>
+                </div>
+
+                <div class="info-block">
+                    <span class="label">Сумма </span>
+                    <span class="value">{{ contract.amount }}</span>
+                </div>
+
+                {% if contract.document %}
+
+                    <a href="{{ contract.document.url }}"
+                       class="download-btn">
+                        📄 Скачать документ
+                    </a>
+
+                {% endif %}
+
+                <hr class="my-4">
+
+                <div class="d-flex gap-3 flex-wrap">
+
+                    <a href="{% url 'contract_update' contract.pk %}"
+                       class="btn btn-edit">
+                        Сохранить
+                    </a>
+
+                    <a href="{% url 'contract_delete' contract.pk %}"
+                       class="btn btn-delete">
+                        Удалить
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

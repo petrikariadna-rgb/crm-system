@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f1f5f9;
+    }
+
+    .title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(15,23,42,.10);
+        transition: .25s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(15,23,42,.15);
+    }
+
+    .campaign-name {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 15px;
+    }
+
+    .metric {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+    }
+
+    .metric span {
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 50px;
+        background: #334155;
+        color: white;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .top-card {
+        background: linear-gradient(135deg, #0f172a, #334155);
+        color: white;
+        padding: 20px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+</style>
+
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+        <h1 class="title">Статистика кампаний</h1>
+        <p class="subtitle">Полная аналитика CRM системы</p>
+    </div>
+
+
+    {% if campaigns %}
+    <div class="top-card mb-5">
+        <h3>🔥 Топ кампания</h3>
+        <p>
+            {{ campaigns.0.name }} —
+            {{ campaigns.0.revenue|default:0 }} ₸ доход
+        </p>
+    </div>
+    {% endif %}
+
+
+    <div class="mb-5">
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="mb-5">
+        <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="mb-5">
+        <canvas id="pieChart"></canvas>
+    </div>
+
+
+    <div class="row g-4">
+
+        {% for campaign in campaigns %}
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="badge">Кампания</div>
+
+                <div class="campaign-name">
+                    {{ campaign.name }}
+                </div>
+
+                <div class="metric">
+                    Лиды
+                    <span>{{ campaign.leads_count|default:0 }}</span>
+                </div>
+
+                <div class="metric">
+                    Клиенты
+                    <span>{{ campaign.clients_count|default:0 }}</span>
+                </div>
+
+                <div class="metric">
+                    Доход
+                    <span>{{ campaign.revenue|default:0 }} ₸</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = [
+    {% for campaign in campaigns %}
+        "{{ campaign.name }}",
+    {% endfor %}
+];
+
+const leads = [
+    {% for campaign in campaigns %}
+        {{ campaign.leads_count|default:0 }},
+    {% endfor %}
+];
+
+const clients = [
+    {% for campaign in campaigns %}
+        {{ campaign.clients_count|default:0 }},
+    {% endfor %}
+];
+
+const revenue = [
+    {% for campaign in campaigns %}
+        {{ campaign.revenue|default:0 }},
+    {% endfor %}
+];
+
+
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels,
+        datasets: [
+            { label: 'Лиды', data: leads, backgroundColor: '#334155' },
+            { label: 'Клиенты', data: clients, backgroundColor: '#64748b' },
+            { label: 'Доход', data: revenue, backgroundColor: '#0f172a' }
+        ]
+    }
+});
+
+
+new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+        labels,
+        datasets: [{
+            label: 'Доход',
+            data: revenue,
+            borderColor: '#0f172a',
+            tension: 0.4
+        }]
+    }
+});
+
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+        labels: ['SEO', 'Ads', 'Referral'],
+        datasets: [{
+            data: [
+                Math.floor(Math.random()*100),
+                Math.floor(Math.random()*100),
+                Math.floor(Math.random()*100)
+            ],
+            backgroundColor: ['#334155', '#64748b', '#94a3b8']
+        }]
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f1f5f9;
+    }
+
+    .detail-card {
+        background: white;
+        border-radius: 22px;
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(15,23,42,.12);
+    }
+
+    .title {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .info-block {
+        background: #f8fafc;
+        border-radius: 14px;
+        padding: 15px 18px;
+        margin-bottom: 12px;
+    }
+
+    .label {
+        display: block;
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 4px;
+    }
+
+    .value {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-edit {
+        background: #334155;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #1e293b;
+        transform: translateY(-2px);
+    }
+
+    .btn-delete {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+    }
+
+</style>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="detail-card">
+
+                <h1 class="title">{{ client }}</h1>
+
+                <p class="subtitle">
+                    Информация о клиенте
+                </p>
+
+                <div class="info-block">
+                    <span class="label">Лид</span>
+                    <span class="value">{{ client.lead }}</span>
+                </div>
+
+                <div class="info-block">
+                    <span class="label">Контракт</span>
+                    <span class="value">{{ client.contract }}</span>
+                </div>
+
+                <div class="d-flex gap-3 flex-wrap mt-4">
+
+                    <a href="{% url 'client_update' client.pk %}" class="btn btn-edit">
+                        Редактировать
+                    </a>
+
+                    <a href="{% url 'client_delete' client.pk %}" class="btn btn-delete">
+                        Удалить
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

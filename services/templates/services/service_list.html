@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f1f5f9;
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .page-subtitle {
+        color: #64748b;
+    }
+
+    .create-btn {
+        background: #334155;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 25px;
+        text-decoration: none;
+        transition: .3s;
+        display: inline-block;
+        border: 1px solid transparent;
+    }
+
+    .create-btn:hover {
+        background: white;
+        color: #334155;
+        border: 1px solid #334155;
+    }
+
+    .service-card {
+        background: white;
+        border: none;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(15,23,42,.08);
+        transition: .25s;
+        padding: 20px;
+    }
+
+    .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(15,23,42,.15);
+    }
+
+    .service-link {
+        text-decoration: none;
+        color: #0f172a;
+        font-weight: 600;
+        font-size: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .service-link:hover {
+        color: #334155;
+    }
+
+    .arrow {
+        color: #64748b;
+        transition: .2s;
+    }
+
+    .service-card:hover .arrow {
+        transform: translateX(5px);
+        color: #334155;
+    }
+
+</style>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="page-title">Сервисы</h1>
+            <p class="page-subtitle">Управление сервисами системы</p>
+        </div>
+
+        <a class="create-btn" href="{% url 'service_create' %}">
+            + Создать сервис
+        </a>
+
+    </div>
+
+    <div class="row g-3">
+
+        {% for service in services %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="service-card">
+
+                <a class="service-link" href="{% url 'service_detail' service.pk %}">
+                    {{ service.name }}
+                    <span class="arrow">→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
