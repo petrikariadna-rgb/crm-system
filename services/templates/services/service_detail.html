@@ -2,109 +2,85 @@
 
 {% block content %}
 
-<style>
-    body {
-        background: #f1f5f9;
-    }
+<div class="row justify-content-center">
 
-    .detail-card {
-        background: white;
-        border-radius: 20px;
-        padding: 35px;
-        box-shadow: 0 10px 30px rgba(15,23,42,.10);
-    }
+    <div class="col-lg-8">
 
-    .title {
-        font-weight: 700;
-        color: #0f172a;
-    }
+        <div class="card border-0 shadow-sm">
 
-    .subtitle {
-        color: #64748b;
-    }
+            <div class="card-body p-5">
 
-    .price-badge {
-        display: inline-block;
-        background: #334155;
-        color: white;
-        padding: 8px 18px;
-        border-radius: 50px;
-        font-weight: 600;
-        margin-top: 10px;
-    }
+                <div class="d-flex justify-content-between align-items-start mb-4">
 
-    .btn-custom {
-        border-radius: 50px;
-        padding: 10px 20px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: .3s;
-        display: inline-block;
-    }
+                    <div>
 
-    .btn-edit {
-        background: #334155;
-        color: white;
-    }
+                        <h2 class="fw-bold mb-2">
+                            {{ service.name }}
+                        </h2>
 
-    .btn-edit:hover {
-        background: #1e293b;
-        transform: translateY(-2px);
-    }
+                        <p class="text-secondary mb-0">
+                            Информация об услуге
+                        </p>
 
-    .btn-delete {
-        background: #ef4444;
-        color: white;
-    }
+                    </div>
 
-    .btn-delete:hover {
-        background: #dc2626;
-        transform: translateY(-2px);
-    }
+                    <span class="badge bg-success fs-6">
+                        Активна
+                    </span>
 
-    .btn-back {
-        background: #e2e8f0;
-        color: #0f172a;
-    }
-
-    .btn-back:hover {
-        background: #cbd5e1;
-    }
-
-</style>
-
-<div class="container py-5">
-
-    <div class="row justify-content-center">
-
-        <div class="col-md-7">
-
-            <div class="detail-card">
-
-                <h1 class="title">{{ service.name }}</h1>
-
-                <p class="subtitle mt-3">
-                    {{ service.description }}
-                </p>
-
-                <div class="price-badge">
-                    Ценна : {{ service.price }}
                 </div>
 
-                <hr class="my-4">
+                <hr>
 
-                <div class="d-flex gap-2 flex-wrap">
+                <div class="mb-5">
 
-                    <a href="{% url 'service_update' service.pk %}" class="btn-custom btn-edit">
-                        Редактировать
+                    <h5 class="fw-semibold text-secondary mb-3">
+                        Описание
+                    </h5>
+
+                    <div class="bg-light rounded-4 p-4">
+
+                        {{ service.description }}
+
+                    </div>
+
+                </div>
+
+                <div class="mb-5">
+
+                    <h5 class="fw-semibold text-secondary mb-3">
+                        Стоимость
+                    </h5>
+
+                    <h1 class="fw-bold text-success">
+                        {{ service.price }} ₸
+                    </h1>
+
+                </div>
+
+                <hr class="mb-4">
+
+                <div class="d-flex gap-3">
+
+                    <a href="{% url 'service_update' service.pk %}"
+                       class="btn btn-warning">
+
+                        Изменить
+
                     </a>
 
-                    <a href="{% url 'service_delete' service.pk %}" class="btn-custom btn-delete">
+                    <a href="{% url 'service_delete' service.pk %}"
+                       class="btn btn-danger">
+
                         Удалить
+
                     </a>
 
-                    <a href="{% url 'service_list' %}" class="btn-custom btn-back">
-                        Назад
+                    <a href="{% url 'service_list' %}"
+                       class="btn btn-outline-secondary">
+
+                        ← Назад
+
                     </a>
 
                 </div>

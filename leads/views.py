@@ -24,14 +24,26 @@ class LeadDetailView(DetailView):
 
 class LeadCreateView(CreateView):
     model = Lead
-    fields = ["full_name", "phone", "email", "campaign"]
+    fields = [
+        "full_name",
+        "phone",
+        "email",
+        "campaign",
+        "status",
+    ]
     template_name = "leads/lead_form.html"
     success_url = reverse_lazy("lead_list")
 
 
 class LeadUpdateView(UpdateView):
     model = Lead
-    fields = ["full_name", "phone", "email", "campaign"]
+    fields = [
+        "full_name",
+        "phone",
+        "email",
+        "campaign",
+        "status",
+    ]
     template_name = "leads/lead_form.html"
     success_url = reverse_lazy("lead_list")
 

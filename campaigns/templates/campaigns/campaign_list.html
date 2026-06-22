@@ -36,18 +36,17 @@
     }
 
     .create-btn:active {
-        transform: scale(0.96);
+        transform: scale(.96);
     }
 
     .campaign-card {
+        display: block;
+        text-decoration: none;
         background: white;
         border-radius: 16px;
-        padding: 18px 20px;
+        padding: 18px 22px;
         box-shadow: 0 8px 25px rgba(15,23,42,.08);
         transition: .25s;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
     }
 
     .campaign-card:hover {
@@ -55,14 +54,20 @@
         box-shadow: 0 15px 35px rgba(15,23,42,.12);
     }
 
-    .campaign-link {
-        text-decoration: none;
+    .campaign-name {
         color: #0f172a;
         font-weight: 600;
+        font-size: 17px;
+    }
+
+    .arrow {
+        color: #94a3b8;
+        font-size: 20px;
         transition: .2s;
     }
 
-    .campaign-link:hover {
+    .campaign-card:hover .arrow {
+        transform: translateX(5px);
         color: #334155;
     }
 
@@ -74,11 +79,16 @@
 
         <div>
             <h1 class="page-title">Кампании</h1>
-            <p class="subtitle">Управление рекламными кампаниями</p>
+            <p class="subtitle">
+                Управление рекламными кампаниями
+            </p>
         </div>
 
-        <a class="create-btn" href="{% url 'campaign_create' %}">
+        <a class="create-btn"
+           href="{% url 'campaign_create' %}">
+
             + Создать кампанию
+
         </a>
 
     </div>
@@ -87,13 +97,26 @@
 
         {% for campaign in campaigns %}
 
-        <div class="campaign-card">
+        <a class="campaign-card"
+           href="{% url 'campaign_detail' campaign.pk %}">
 
-            <a class="campaign-link" href="{% url 'campaign_detail' campaign.pk %}">
-                {{ campaign.name }}
-            </a>
+            <div class="d-flex justify-content-between align-items-center">
 
-        </div>
+                <div class="campaign-name">
+
+                    {{ campaign.name }}
+
+                </div>
+
+                <div class="arrow">
+
+                    →
+
+                </div>
+
+            </div>
+
+        </a>
 
         {% endfor %}
 

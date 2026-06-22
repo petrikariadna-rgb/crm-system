@@ -2,112 +2,90 @@
 
 {% block content %}
 
-<style>
-    body {
-        background: #f1f5f9;
-    }
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-    .page-title {
-        font-weight: 700;
-        color: #0f172a;
-    }
+    <div>
+        <h2 class="fw-bold">
+             Услуги
+        </h2>
 
-    .page-subtitle {
-        color: #64748b;
-    }
-
-    .create-btn {
-        background: #334155;
-        color: white;
-        border-radius: 50px;
-        padding: 10px 25px;
-        text-decoration: none;
-        transition: .3s;
-        display: inline-block;
-        border: 1px solid transparent;
-    }
-
-    .create-btn:hover {
-        background: white;
-        color: #334155;
-        border: 1px solid #334155;
-    }
-
-    .service-card {
-        background: white;
-        border: none;
-        border-radius: 18px;
-        box-shadow: 0 8px 25px rgba(15,23,42,.08);
-        transition: .25s;
-        padding: 20px;
-    }
-
-    .service-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 15px 35px rgba(15,23,42,.15);
-    }
-
-    .service-link {
-        text-decoration: none;
-        color: #0f172a;
-        font-weight: 600;
-        font-size: 18px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .service-link:hover {
-        color: #334155;
-    }
-
-    .arrow {
-        color: #64748b;
-        transition: .2s;
-    }
-
-    .service-card:hover .arrow {
-        transform: translateX(5px);
-        color: #334155;
-    }
-
-</style>
-
-<div class="container py-5">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <div>
-            <h1 class="page-title">Сервисы</h1>
-            <p class="page-subtitle">Управление сервисами системы</p>
-        </div>
-
-        <a class="create-btn" href="{% url 'service_create' %}">
-            + Создать сервис
-        </a>
-
+        <p class="text-secondary">
+            Управление услугами компании
+        </p>
     </div>
 
-    <div class="row g-3">
+    <a href="{% url 'service_create' %}" class="btn btn-primary">
+        + Добавить услугу
+    </a>
 
-        {% for service in services %}
+</div>
 
-        <div class="col-md-6 col-lg-4">
+<div class="row">
 
-            <div class="service-card">
+    {% for service in services %}
 
-                <a class="service-link" href="{% url 'service_detail' service.pk %}">
+    <div class="col-lg-4 mb-4">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h4 class="fw-bold">
                     {{ service.name }}
-                    <span class="arrow">→</span>
+                </h4>
+
+                <hr>
+
+                <p class="text-secondary">
+                    {{ service.description }}
+                </p>
+
+                <h3 class="text-success mt-4">
+                    {{ service.price }} ₸
+                </h3>
+
+            </div>
+
+            <div class="card-footer bg-white border-0">
+
+                <a href="{% url 'service_detail' service.pk %}"
+                   class="btn btn-outline-primary">
+                    Подробнее
+                </a>
+
+                <a href="{% url 'service_update' service.pk %}"
+                   class="btn btn-outline-warning">
+                    Изменить
+                </a>
+
+                <a href="{% url 'service_delete' service.pk %}"
+                   class="btn btn-outline-danger">
+                    Удалить
                 </a>
 
             </div>
 
         </div>
 
-        {% endfor %}
-
     </div>
+
+    {% empty %}
+
+    <div class="card">
+        <div class="card-body">
+
+            <h4>
+                Пока нет ни одной услуги
+            </h4>
+
+            <p class="text-secondary">
+                Нажмите «Добавить услугу», чтобы создать первую запись.
+            </p>
+
+        </div>
+    </div>
+
+    {% endfor %}
 
 </div>
 
